@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
 import CalorieRing from "../components/CalorieRing";
 import FoodForm from "../components/FoodForm";
@@ -61,7 +62,9 @@ function GoalForm({
 }
 
 export default function Nutrition() {
-  const [date, setDate] = useState(toDateKey());
+  const [params] = useSearchParams();
+  const fecha = params.get("fecha");
+  const [date, setDate] = useState(fecha && /^\d{4}-\d{2}-\d{2}$/.test(fecha) ? fecha : toDateKey());
   const [editing, setEditing] = useState<FoodEntry | "new" | null>(null);
   const [editingGoal, setEditingGoal] = useState(false);
 

@@ -383,4 +383,16 @@ button.btn:disabled {
 .food-actions {
   display: flex;
   flex-shrink: 0;
+}.day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  text-transform: capitalize;
+}
+
+.day-header .btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
 }

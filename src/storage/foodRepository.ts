@@ -25,4 +25,7 @@ export async function getCalorieGoal(): Promise<number | null> {
 export async function saveCalorieGoal(goal: number): Promise<void> {
   const db = await getDB();
   await db.put("settings", goal, "calorieGoal");
+}export async function getAllFoods(): Promise<FoodEntry[]> {
+  const db = await getDB();
+  return db.getAll("foodEntries");
 }
