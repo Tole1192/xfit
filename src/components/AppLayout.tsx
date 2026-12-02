@@ -1,11 +1,12 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Dumbbell, History, LayoutDashboard, Utensils } from "lucide-react";
+import { Dumbbell, History, LayoutDashboard, Settings, Utensils } from "lucide-react";
 
 const links = [
   { to: "/", label: "Inicio", icon: LayoutDashboard },
   { to: "/nutricion", label: "Nutrición", icon: Utensils },
   { to: "/entrenamiento", label: "Entreno", icon: Dumbbell },
   { to: "/historial", label: "Historial", icon: History },
+  { to: "/ajustes", label: "Ajustes", icon: Settings },
 ];
 
 export default function AppLayout() {

@@ -6,6 +6,7 @@ import Nutrition from "./screens/Nutrition";
 import Training from "./screens/Training";
 import WorkoutSession from "./screens/WorkoutSession";
 import History from "./screens/History";
+import Settings from "./screens/Settings";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/entrenamiento" element={<Training />} />
           <Route path="/entrenamiento/:id" element={<WorkoutSession />} />
           <Route path="/historial" element={<History />} />
+          <Route path="/ajustes" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>
