@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { FoodEntry, MealType } from "../types/nutrition";
+import type { FoodItem } from "../nutrition/foodDatabase";
+import { macrosForGrams, searchFoods } from "../nutrition/foodSearch.ts";
 
 type FoodFormProps = {
   date: string;
@@ -35,6 +37,36 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
   const [fat, setFat] = useState(initial ? String(initial.fat) : "");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const [search, setSearch] = useState("");
+  const [picked, setPicked] = useState<FoodItem | null>(null);
+  const suggestions = picked ? [] : searchFoods(search);
+
+  function applyFood(food: FoodItem, grams: number) {
+    const m = macrosForGrams(food, grams);
+    setCalories(String(m.calories));
+    setProtein(String(m.protein));
+    setCarbs(String(m.carbs));
+    setFat(String(m.fat));
+  }
+
+  function pickFood(food: FoodItem) {
+    const grams = food.unitGrams ?? 100;
+    setPicked(food);
+    setSearch(food.name);
+    setName(food.name);
+    setQuantity(String(grams));
+    setUnit("g");
+    applyFood(food, grams);
+  }
+
+  function handleQuantity(value: string) {
+    setQuantity(value);
+    if (picked && unit === "g") {
+      const g = parse(value);
+      if (g > 0) applyFood(picked, g);
+    }
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -84,6 +116,40 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
     <form className="card form" onSubmit={handleSubmit}>
       <h2>{initial ? "Editar alimento" : "Registrar alimento"}</h2>
 
+      {!initial && (
+        <div className="search-box">
+          <label className="field">
+            Buscar en la base de alimentos (opcional)
+            <input
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPicked(null);
+              }}
+              placeholder="Ej.: arroz, huevo, pollo…"
+              autoComplete="off"
+            />
+          </label>
+          {suggestions.length > 0 && (
+            <ul className="suggestions">
+              {suggestions.map((food) => (
+                <li key={food.id}>
+                  <button type="button" onClick={() => pickFood(food)}>
+                    <strong>{food.name}</strong>
+                    <span className="muted"> · {food.calories} kcal/100 g (aprox.)</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {picked && (
+            <p className="muted" style={{ fontSize: "0.85rem", marginTop: 6 }}>
+              Valores aproximados por 100 g. Cambia los gramos para recalcular o edita los campos a mano.
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="form-grid">
         <label className="field wide">
           Nombre
@@ -103,7 +169,7 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
 
         <label className="field">
           Cantidad
-          <input inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+          <input inputMode="decimal" value={quantity} onChange={(e) => handleQuantity(e.target.value)} />
         </label>
 
         <label className="field">

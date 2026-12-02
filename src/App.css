@@ -609,4 +609,32 @@ button:focus-visible,
   color: #fbbf24;
   font-size: 0.9rem;
   margin-top: 12px;
+}/* Buscador de alimentos */
+.search-box {
+  margin-bottom: 16px;
+}
+
+.suggestions {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.suggestions button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: rgba(139, 92, 246, 0.18);
 }
