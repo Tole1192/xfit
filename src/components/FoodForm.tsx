@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { FoodEntry, MealType } from "../types/nutrition";
 import type { FoodItem } from "../nutrition/foodDatabase";
-import { macrosForGrams, searchFoods } from "../nutrition/foodSearch.ts";
+import { macrosForGrams, searchFoods } from "../nutrition/foodSearch";
 
 type FoodFormProps = {
   date: string;

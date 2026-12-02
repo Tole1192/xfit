@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FOODS } from "./foodDatabase";
-import { macrosForGrams, normalizeText, searchFoods } from "./foodSearch.ts";
+import { macrosForGrams, normalizeText, searchFoods } from "./foodSearch";
 
 describe("normalizeText", () => {
   it("quita tildes y mayúsculas", () => {
