@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageSquareText, Pencil, Plus, Trash2 } from "lucide-react";
 import CalorieRing from "../components/CalorieRing";
 import FoodForm from "../components/FoodForm";
 import StatCard from "../components/StatCard";
+import TextMealEntry from "../components/TextMealEntry";
 import { useCalorieGoal } from "../hooks/useCalorieGoal";
 import { useFoodLog } from "../hooks/useFoodLog";
 import { remainingCalories, round1, sumMacros } from "../nutrition/calculations";
@@ -65,7 +66,7 @@ export default function Nutrition() {
   const [params] = useSearchParams();
   const fecha = params.get("fecha");
   const [date, setDate] = useState(fecha && /^\d{4}-\d{2}-\d{2}$/.test(fecha) ? fecha : toDateKey());
-  const [editing, setEditing] = useState<FoodEntry | "new" | null>(null);
+  const [editing, setEditing] = useState<FoodEntry | "new" | "text" | null>(null);
   const [editingGoal, setEditingGoal] = useState(false);
 
   const { entries, loading, save, remove } = useFoodLog(date);
@@ -76,6 +77,13 @@ export default function Nutrition() {
 
   async function handleSave(entry: FoodEntry) {
     await save(entry);
+    setEditing(null);
+  }
+
+  async function handleSaveMany(newEntries: FoodEntry[]) {
+    for (const entry of newEntries) {
+      await save(entry);
+    }
     setEditing(null);
   }
 
@@ -150,7 +158,9 @@ export default function Nutrition() {
         </div>
       </section>
 
-      {editing ? (
+      {editing === "text" ? (
+        <TextMealEntry date={date} onSave={handleSaveMany} onCancel={() => setEditing(null)} />
+      ) : editing ? (
         <FoodForm
           key={editing === "new" ? "new" : editing.id}
           date={date}
@@ -159,9 +169,14 @@ export default function Nutrition() {
           onCancel={() => setEditing(null)}
         />
       ) : (
-        <button className="btn" style={{ marginTop: 16 }} onClick={() => setEditing("new")}>
-          <Plus size={18} /> Registrar alimento
-        </button>
+        <div className="quick-links">
+          <button className="btn" onClick={() => setEditing("new")}>
+            <Plus size={18} /> Registrar alimento
+          </button>
+          <button className="btn btn-secondary" onClick={() => setEditing("text")}>
+            <MessageSquareText size={18} /> Registrar por texto
+          </button>
+        </div>
       )}
 
       <section style={{ marginTop: 24 }}>
