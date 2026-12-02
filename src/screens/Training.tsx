@@ -1,12 +1,28 @@
-import { useState } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Pencil, Play, Plus, Trash2 } from "lucide-react";
 import RoutineEditor from "../components/RoutineEditor";
 import { useRoutines } from "../hooks/useRoutines";
-import type { Routine } from "../types/training";
+import { getAllWorkouts, saveWorkout } from "../storage/workoutRepository";
+import { createWorkout } from "../training/progress";
+import type { Routine, RoutineDay, Workout } from "../types/training";
+import { toDateKey } from "../utils/date";
 
 export default function Training() {
+  const navigate = useNavigate();
   const { routines, loading, save, remove } = useRoutines();
   const [editing, setEditing] = useState<Routine | "new" | null>(null);
+  const [active, setActive] = useState<Workout | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getAllWorkouts().then((list) => {
+      if (!cancelled) setActive(list.find((w) => !w.finished) ?? null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function handleSave(routine: Routine) {
     await save(routine);
@@ -14,9 +30,18 @@ export default function Training() {
   }
 
   async function handleDelete(routine: Routine) {
-    if (window.confirm(`¿Eliminar la rutina "${routine.name}"?`)) {
+    if (window.confirm(`¿Eliminar la rutina "${routine.name}"? Tu historial de entrenamientos se conserva.`)) {
       await remove(routine.id);
     }
+  }
+
+  async function handleStart(routine: Routine, day: RoutineDay) {
+    if (active && !window.confirm("Ya tienes un entrenamiento en curso. ¿Iniciar uno nuevo de todas formas?")) {
+      return;
+    }
+    const workout = createWorkout(routine, day, toDateKey());
+    await saveWorkout(workout);
+    navigate(`/entrenamiento/${workout.id}`);
   }
 
   if (editing) {
@@ -38,6 +63,20 @@ export default function Training() {
     <>
       <h1 className="screen-title">Entrenamiento</h1>
       <p className="screen-subtitle">Rutinas, ejercicios y seguimiento de series.</p>
+
+      {active && (
+        <section className="card active-banner">
+          <div>
+            <strong>Entrenamiento en curso</strong>
+            <p className="muted">
+              {active.routineName} · {active.dayName}
+            </p>
+          </div>
+          <Link to={`/entrenamiento/${active.id}`} className="btn">
+            Continuar
+          </Link>
+        </section>
+      )}
 
       <button className="btn" onClick={() => setEditing("new")}>
         <Plus size={18} /> Nueva rutina
@@ -67,9 +106,17 @@ export default function Training() {
                 </div>
               </div>
               {routine.days.map((day) => (
-                <p className="muted" key={day.id}>
-                  <strong>{day.name}</strong>: {day.exercises.map((e) => `${e.name} (${e.sets}×${e.reps})`).join(", ")}
-                </p>
+                <div className="food-item" key={day.id}>
+                  <div className="food-info">
+                    <strong>{day.name}</strong>
+                    <span className="muted">
+                      {day.exercises.map((e) => `${e.name} (${e.sets}×${e.reps})`).join(", ")}
+                    </span>
+                  </div>
+                  <button className="btn" onClick={() => handleStart(routine, day)}>
+                    <Play size={16} /> Iniciar
+                  </button>
+                </div>
               ))}
             </div>
           ))

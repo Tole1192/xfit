@@ -125,6 +125,7 @@
 .btn-secondary:hover {
   background: rgba(139, 92, 246, 0.28);
 }
+
 /* Barra de progreso */
 .progress-header {
   display: flex;
@@ -192,36 +193,8 @@
   color: var(--text-muted);
   font-weight: 400;
 }
-/* Móvil: barra inferior */
-@media (max-width: 768px) {
-  .nav {
-    top: auto;
-    width: 100%;
-    height: 68px;
-    padding: 8px;
-    flex-direction: row;
-    justify-content: space-around;
-    border-right: none;
-    border-top: 1px solid var(--border);
-    z-index: 10;
-  }
 
-  .nav-logo {
-    display: none;
-  }
-
-  .nav-link {
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 12px;
-    font-size: 0.7rem;
-  }
-
-  .content {
-    margin-left: 0;
-    padding: 20px 16px 92px;
-  }
-}/* Botones (también como <button>) */
+/* Botones (también como <button>) */
 button.btn {
   border: none;
   cursor: pointer;
@@ -253,6 +226,16 @@ button.btn:disabled {
   color: var(--primary-light);
 }
 
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.icon-btn:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+
 /* Formularios */
 .form {
   margin-top: 16px;
@@ -274,6 +257,10 @@ button.btn:disabled {
 
 .field.wide {
   grid-column: 1 / -1;
+}
+
+.field.grow {
+  flex: 1;
 }
 
 .field input,
@@ -383,7 +370,9 @@ button.btn:disabled {
 .food-actions {
   display: flex;
   flex-shrink: 0;
-}.day-header {
+}
+
+.day-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -395,7 +384,9 @@ button.btn:disabled {
 .day-header .btn {
   padding: 6px 12px;
   font-size: 0.85rem;
-}/* Editor de rutinas */
+}
+
+/* Editor de rutinas */
 .day-block {
   margin-top: 16px;
   margin-bottom: 16px;
@@ -406,10 +397,6 @@ button.btn:disabled {
   align-items: flex-end;
   gap: 8px;
   margin-bottom: 12px;
-}
-
-.field.grow {
-  flex: 1;
 }
 
 .exercise-row {
@@ -437,12 +424,161 @@ button.btn:disabled {
   flex-direction: column;
 }
 
-.icon-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
+/* Sesión de entrenamiento */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
 }
 
-.icon-btn:disabled:hover {
-  background: transparent;
+.back-link:hover {
+  color: var(--primary-light);
+}
+
+.workout-exercise {
+  margin-top: 16px;
+}
+
+.workout-exercise.done {
+  border-color: var(--primary);
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.set-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.set-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+}
+
+.set-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.set-inputs input {
+  width: 72px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.set-inputs input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.finished-banner,
+.active-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-color: var(--primary);
+}
+
+.finished-banner svg {
+  color: var(--primary-light);
+  flex-shrink: 0;
+}
+
+.active-banner {
+  justify-content: space-between;
+}
+
+/* Pestañas del historial */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.1);
   color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--primary);
+  color: var(--text);
+}
+
+/* Comparación de fuerza */
+.trend {
+  font-size: 0.85rem;
+}
+
+.trend.up {
+  color: #4ade80;
+}
+
+.trend.down {
+  color: #f87171;
+}
+
+.trend.same,
+.trend.none {
+  color: var(--text-muted);
+}
+
+/* Móvil: barra inferior */
+@media (max-width: 768px) {
+  .nav {
+    top: auto;
+    width: 100%;
+    height: 68px;
+    padding: 8px;
+    flex-direction: row;
+    justify-content: space-around;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  .nav-logo {
+    display: none;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
+    font-size: 0.7rem;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 20px 16px 92px;
+  }
+
+  .set-row {
+    flex-wrap: wrap;
+  }
 }

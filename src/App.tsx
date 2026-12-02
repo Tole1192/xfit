@@ -4,6 +4,7 @@ import AppLayout from "./components/AppLayout";
 import Dashboard from "./screens/Dashboard";
 import Nutrition from "./screens/Nutrition";
 import Training from "./screens/Training";
+import WorkoutSession from "./screens/WorkoutSession";
 import History from "./screens/History";
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/nutricion" element={<Nutrition />} />
           <Route path="/entrenamiento" element={<Training />} />
+          <Route path="/entrenamiento/:id" element={<WorkoutSession />} />
           <Route path="/historial" element={<History />} />
         </Route>
       </Routes>

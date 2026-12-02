@@ -5,13 +5,17 @@ import ProgressBar from "../components/ProgressBar";
 import StatCard from "../components/StatCard";
 import { useCalorieGoal } from "../hooks/useCalorieGoal";
 import { useFoodLog } from "../hooks/useFoodLog";
+import { useTodayWorkout } from "../hooks/useTodayWorkout";
 import { round1, sumMacros } from "../nutrition/calculations";
+import { getProgress } from "../training/progress";
 import { toDateKey } from "../utils/date";
 
 export default function Dashboard() {
   const { entries } = useFoodLog(toDateKey());
   const { goal } = useCalorieGoal();
+  const { workout, loading: workoutLoading } = useTodayWorkout();
   const totals = sumMacros(entries);
+  const progress = workout ? getProgress(workout) : null;
 
   return (
     <>
@@ -52,10 +56,31 @@ export default function Dashboard() {
 
         <section className="card">
           <h2>Entrenamiento</h2>
-          <ProgressBar value={0} max={0} label="Series completadas" />
-          <p className="muted" style={{ marginTop: 12 }}>
-            Aún no tienes una rutina creada.
-          </p>
+
+          {workoutLoading ? (
+            <p className="muted">Cargando…</p>
+          ) : workout && progress ? (
+            <>
+              <p style={{ marginBottom: 12 }}>
+                <strong>
+                  {workout.routineName} · {workout.dayName}
+                </strong>
+                <span className="muted"> {workout.finished ? "· Finalizado" : "· En curso"}</span>
+              </p>
+              <ProgressBar value={progress.setsDone} max={progress.setsTotal} label="Series completadas" />
+              <div className="grid" style={{ marginTop: 16 }}>
+                <StatCard label="Ejercicios completados" value={progress.exercisesDone} />
+                <StatCard label="Ejercicios pendientes" value={progress.exercisesPending} />
+              </div>
+              <Link to={`/entrenamiento/${workout.id}`} className="btn" style={{ marginTop: 16 }}>
+                {workout.finished ? "Ver entrenamiento" : "Continuar entrenamiento"}
+              </Link>
+            </>
+          ) : (
+            <p className="muted">
+              No has iniciado ningún entrenamiento hoy. Elige una rutina en <Link to="/entrenamiento">Entreno</Link>.
+            </p>
+          )}
         </section>
       </div>
 
@@ -64,7 +89,7 @@ export default function Dashboard() {
           <Utensils size={18} /> Registrar comida
         </Link>
         <Link to="/entrenamiento" className="btn btn-secondary">
-          <Dumbbell size={18} /> Entrenamiento
+          <Dumbbell size={18} /> Iniciar entrenamiento
         </Link>
         <Link to="/historial" className="btn btn-secondary">
           <History size={18} /> Historial
