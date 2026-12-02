@@ -4,7 +4,13 @@ import { ArrowLeft, CheckCircle2, Trash2 } from "lucide-react";
 import ProgressBar from "../components/ProgressBar";
 import StatCard from "../components/StatCard";
 import { deleteWorkout, getAllWorkouts, saveWorkout } from "../storage/workoutRepository";
-import { findPreviousBest, formatSet, getProgress, isExerciseDone, isWorkoutComplete } from "../training/progress";
+import {
+  findPreviousBest,
+  formatSet,
+  getProgress,
+  isExerciseDone,
+  withExercises,
+} from "../training/progress";
 import type { Workout, WorkoutExercise, WorkoutSet } from "../types/training";
 import { formatDateLabel } from "../utils/date";
 
@@ -49,13 +55,7 @@ export default function WorkoutSession() {
   const progress = getProgress(current);
 
   function commit(exercises: WorkoutExercise[]) {
-    const complete = isWorkoutComplete(exercises);
-    const next: Workout = {
-      ...current,
-      exercises,
-      finished: complete,
-      finishedAt: complete ? (current.finishedAt ?? Date.now()) : undefined,
-    };
+    const next = withExercises(current, exercises);
     setWorkout(next);
     setError("");
     saveWorkout(next).catch(() => setError("No se pudo guardar el último cambio."));

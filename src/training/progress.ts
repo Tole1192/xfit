@@ -43,6 +43,17 @@ export function createWorkout(routine: Routine, day: RoutineDay, date: string): 
   };
 }
 
+// Actualiza los ejercicios de un entrenamiento y recalcula si quedó finalizado
+export function withExercises(workout: Workout, exercises: WorkoutExercise[]): Workout {
+  const complete = isWorkoutComplete(exercises);
+  return {
+    ...workout,
+    exercises,
+    finished: complete,
+    finishedAt: complete ? (workout.finishedAt ?? Date.now()) : undefined,
+  };
+}
+
 // Mejor serie completada: mayor peso y, a igual peso, más repeticiones
 export function bestSet(ex: WorkoutExercise): WorkoutSet | null {
   const done = ex.sets.filter((s) => s.done);

@@ -566,11 +566,15 @@ button.btn:disabled {
     display: none;
   }
 
-  .nav-link {
+   .nav-link {
+    flex: 1;
+    min-width: 0;
     flex-direction: column;
+    align-items: center;
     gap: 4px;
-    padding: 8px 12px;
-    font-size: 0.7rem;
+    padding: 8px 2px;
+    font-size: 0.68rem;
+    text-align: center;
   }
 
   .content {

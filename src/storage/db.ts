@@ -40,6 +40,15 @@ export function getDB() {
           workouts.createIndex("by-date", "date");
         }
       },
+      // Otra pestaña necesita actualizar la base: cerramos esta conexión
+      blocking() {
+        dbPromise = null;
+        window.location.reload();
+      },
+      // El navegador cerró la conexión inesperadamente: se reabrirá en el próximo uso
+      terminated() {
+        dbPromise = null;
+      },
     });
   }
   return dbPromise;
