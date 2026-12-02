@@ -395,4 +395,54 @@ button.btn:disabled {
 .day-header .btn {
   padding: 6px 12px;
   font-size: 0.85rem;
+}/* Editor de rutinas */
+.day-block {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.day-block-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.field.grow {
+  flex: 1;
+}
+
+.exercise-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.exercise-fields {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.exercise-name,
+.exercise-notes {
+  grid-column: 1 / -1;
+}
+
+.exercise-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.icon-btn:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
 }
