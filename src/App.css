@@ -585,4 +585,28 @@ button.btn:disabled {
   .set-row {
     flex-wrap: wrap;
   }
+}/* Foco visible para navegación con teclado */
+a:focus-visible,
+button:focus-visible,
+.tab:focus-visible,
+.set-check input:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Respeta la preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Mensaje de validación en la sesión */
+.inline-notice {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  margin-top: 12px;
 }

@@ -21,6 +21,7 @@ export default function WorkoutSession() {
   const [all, setAll] = useState<Workout[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -82,9 +83,15 @@ export default function WorkoutSession() {
     const n = Number(text);
     const valid = text !== "" && Number.isFinite(n) && (field === "weight" ? n >= 0 : Number.isInteger(n) && n >= 1);
     if (valid && n !== old) {
+      setNotice("");
       updateSet(exIndex, setIndex, { [field]: n });
-    } else {
+    } else if (!valid) {
       e.target.value = String(old);
+      setNotice(
+        field === "weight"
+          ? "El peso debe ser un número de 0 o más. Se mantuvo el valor anterior."
+          : "Las repeticiones deben ser un entero de 1 o más. Se mantuvo el valor anterior.",
+      );
     }
   }
 
@@ -176,6 +183,7 @@ export default function WorkoutSession() {
         );
       })}
 
+      {notice && <p className="inline-notice">{notice}</p>}
       {error && <p className="error">{error}</p>}
 
       <button className="btn btn-secondary" style={{ marginTop: 16 }} onClick={handleDiscard}>
