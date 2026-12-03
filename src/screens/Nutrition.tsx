@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, MessageSquareText, Pencil, Plus, Trash2 } from "lucide-react";
+import { Barcode, ChevronLeft, ChevronRight, MessageSquareText, Pencil, Plus, Trash2 } from "lucide-react";
+import BarcodeEntry from "../components/BarcodeEntry";
 import CalorieRing from "../components/CalorieRing";
 import FoodForm from "../components/FoodForm";
 import StatCard from "../components/StatCard";
@@ -66,7 +67,7 @@ export default function Nutrition() {
   const [params] = useSearchParams();
   const fecha = params.get("fecha");
   const [date, setDate] = useState(fecha && /^\d{4}-\d{2}-\d{2}$/.test(fecha) ? fecha : toDateKey());
-  const [editing, setEditing] = useState<FoodEntry | "new" | "text" | null>(null);
+  const [editing, setEditing] = useState<FoodEntry | "new" | "text" | "barcode" | null>(null);
   const [editingGoal, setEditingGoal] = useState(false);
 
   const { entries, loading, save, remove } = useFoodLog(date);
@@ -160,6 +161,8 @@ export default function Nutrition() {
 
       {editing === "text" ? (
         <TextMealEntry date={date} onSave={handleSaveMany} onCancel={() => setEditing(null)} />
+      ) : editing === "barcode" ? (
+        <BarcodeEntry date={date} onSave={handleSave} onCancel={() => setEditing(null)} />
       ) : editing ? (
         <FoodForm
           key={editing === "new" ? "new" : editing.id}
@@ -175,6 +178,9 @@ export default function Nutrition() {
           </button>
           <button className="btn btn-secondary" onClick={() => setEditing("text")}>
             <MessageSquareText size={18} /> Registrar por texto
+          </button>
+          <button className="btn btn-secondary" onClick={() => setEditing("barcode")}>
+            <Barcode size={18} /> Código de barras
           </button>
         </div>
       )}
