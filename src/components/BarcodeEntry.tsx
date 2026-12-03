@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { ScanBarcode } from "lucide-react";
 import { createEntry, isValidBarcode, macrosForProduct, normalizeBarcode, toCatalogProduct } from "../nutrition/barcode";
 import { lookupBarcode } from "../nutrition/productLookup";
 import { saveProduct } from "../storage/productRepository";
 import type { FoodEntry, MealType } from "../types/nutrition";
 import type { CatalogProduct } from "../types/product";
+import BarcodeScanner from "./BarcodeScanner";
 
 type Props = {
   date: string;
@@ -163,6 +165,7 @@ export default function BarcodeEntry({ date, onSave, onCancel }: Props) {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [found, setFound] = useState<Found | null>(null);
+  const [scanning, setScanning] = useState(false);
 
   const [manualCode, setManualCode] = useState<string | null>(null);
   const [mName, setMName] = useState("");
@@ -182,12 +185,13 @@ export default function BarcodeEntry({ date, onSave, onCancel }: Props) {
     setMError("");
   }
 
-  async function search() {
-    const barcode = normalizeBarcode(code);
+  async function search(raw: string = code) {
+    const barcode = normalizeBarcode(raw);
     if (!isValidBarcode(barcode)) {
       setMessage("Código no válido. Revisa los dígitos (8, 12, 13 o 14 números).");
       return;
     }
+    setScanning(false);
     setLoading(true);
     setFound(null);
     setManualCode(null);
@@ -216,6 +220,11 @@ export default function BarcodeEntry({ date, onSave, onCancel }: Props) {
         openManual(barcode);
         break;
     }
+  }
+
+  function handleDetected(detected: string) {
+    setCode(detected);
+    void search(detected);
   }
 
   async function saveManual() {
@@ -256,15 +265,20 @@ export default function BarcodeEntry({ date, onSave, onCancel }: Props) {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") search();
+              if (e.key === "Enter") void search();
             }}
             placeholder="Ej.: 3017624010701"
           />
         </label>
-        <button className="btn" type="button" onClick={search} disabled={loading || !code.trim()}>
+        <button className="btn" type="button" onClick={() => void search()} disabled={loading || !code.trim()}>
           {loading ? "Buscando…" : "Buscar"}
         </button>
+        <button className="btn btn-secondary" type="button" onClick={() => setScanning((s) => !s)} disabled={loading}>
+          <ScanBarcode size={18} /> Escanear
+        </button>
       </div>
+
+      {scanning && <BarcodeScanner onDetected={handleDetected} onClose={() => setScanning(false)} />}
 
       {message && <p className="inline-notice">{message}</p>}
 

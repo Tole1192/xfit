@@ -674,4 +674,19 @@ button:focus-visible,
 .source-note a {
   color: var(--primary-light);
   text-decoration: underline;
+}/* Escáner */
+.scanner {
+  margin-top: 16px;
+}
+
+.scanner-video {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #000;
+}
+
+.scanner-video.hidden {
+  display: none;
 }
