@@ -10,7 +10,11 @@ type NativeDetector = {
 };
 
 // Archivo copiado a /public: así no se descarga de ningún CDN
-const WASM_URL = "/zxing_reader.wasm";
+const WASM_URL = `${import.meta.env.BASE_URL}zxing_reader.wasm`;
+
+function locateFile(path: string, prefix: string): string {
+  return path.endsWith(".wasm") ? WASM_URL : prefix + path;
+}
 
 let scannerPromise: Promise<Scanner> | null = null;
 
@@ -27,9 +31,7 @@ async function createScanner(): Promise<Scanner> {
   }
 
   const { BarcodeDetector, setZXingModuleOverrides } = await import("barcode-detector/pure");
-  setZXingModuleOverrides({
-    locateFile: (path, prefix) => (path.endsWith(".wasm") ? WASM_URL : prefix + path),
-  });
+  setZXingModuleOverrides({ locateFile });
   return new BarcodeDetector({ formats: [...FORMATS] });
 }
 
