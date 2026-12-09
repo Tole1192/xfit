@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { FoodEntry, MealType } from "../types/nutrition";
 import type { FoodItem } from "../nutrition/foodDatabase";
 import { macrosForGrams, searchFoods } from "../nutrition/foodSearch";
+import { ApproxToggle } from "./Approximate";
 
 type FoodFormProps = {
   date: string;
@@ -35,6 +36,7 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
   const [protein, setProtein] = useState(initial ? String(initial.protein) : "");
   const [carbs, setCarbs] = useState(initial ? String(initial.carbs) : "");
   const [fat, setFat] = useState(initial ? String(initial.fat) : "");
+  const [approximate, setApproximate] = useState(initial?.approximate ?? false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -57,6 +59,7 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
     setName(food.name);
     setQuantity(String(grams));
     setUnit("g");
+    setApproximate(true);
     applyFood(food, grams);
   }
 
@@ -105,6 +108,7 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
         protein: p,
         carbs: c,
         fat: f,
+        approximate,
       });
     } catch {
       setError("No se pudo guardar. Intenta de nuevo.");
@@ -197,6 +201,8 @@ export default function FoodForm({ date, initial, onSave, onCancel }: FoodFormPr
           <input inputMode="decimal" value={fat} onChange={(e) => setFat(e.target.value)} />
         </label>
       </div>
+
+      <ApproxToggle checked={approximate} onChange={setApproximate} />
 
       {error && <p className="error">{error}</p>}
 

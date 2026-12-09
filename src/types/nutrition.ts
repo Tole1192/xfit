@@ -15,4 +15,7 @@ export type FoodEntry = Macros & {
   quantity: number;
   unit: string;
   createdAt: number;
+  // true si los valores son una estimación (base general, texto, Open Food Facts).
+  // Los registros anteriores no tienen esta marca y se consideran ingresados a mano.
+  approximate?: boolean;
 };

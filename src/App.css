@@ -690,3 +690,31 @@ button:focus-visible,
 .scanner-video.hidden {
   display: none;
 }
+/* Marca de valores aproximados */
+.approx-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.approx-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.approx-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}

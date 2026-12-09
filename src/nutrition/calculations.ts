@@ -19,3 +19,7 @@ export function remainingCalories(goal: number, consumed: number): number {
 export function round1(n: number): number {
   return Math.round(n * 10) / 10;
 }
+
+export function countApproximate(entries: FoodEntry[]): number {
+  return entries.filter((e) => e.approximate === true).length;
+}

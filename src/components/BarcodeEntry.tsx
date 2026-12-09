@@ -5,6 +5,7 @@ import { lookupBarcode } from "../nutrition/productLookup";
 import { saveProduct } from "../storage/productRepository";
 import type { FoodEntry, MealType } from "../types/nutrition";
 import type { CatalogProduct } from "../types/product";
+import { ApproxToggle } from "./Approximate";
 import BarcodeScanner from "./BarcodeScanner";
 
 type Props = {
@@ -52,6 +53,8 @@ function ProductEntryForm({
   const [protein, setProtein] = useState(() => String(macrosForProduct(product, startGrams).protein));
   const [carbs, setCarbs] = useState(() => String(macrosForProduct(product, startGrams).carbs));
   const [fat, setFat] = useState(() => String(macrosForProduct(product, startGrams).fat));
+  // Los datos de Open Food Facts son de la comunidad; los que creaste tú desde la etiqueta no
+  const [approximate, setApproximate] = useState(product.source !== "manual");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -83,7 +86,18 @@ function ProductEntryForm({
     setSaving(true);
     try {
       await onSave(
-        createEntry({ date, meal, name: name.trim(), quantity: g, unit: "g", calories: kcal, protein: p, carbs: c, fat: f }),
+        createEntry({
+          date,
+          meal,
+          name: name.trim(),
+          quantity: g,
+          unit: "g",
+          calories: kcal,
+          protein: p,
+          carbs: c,
+          fat: f,
+          approximate,
+        }),
       );
     } catch {
       setError("No se pudo guardar. Intenta de nuevo.");
@@ -145,6 +159,8 @@ function ProductEntryForm({
           <input inputMode="decimal" value={fat} onChange={(e) => setFat(e.target.value)} />
         </label>
       </div>
+
+      <ApproxToggle checked={approximate} onChange={setApproximate} />
 
       {error && <p className="error">{error}</p>}
 

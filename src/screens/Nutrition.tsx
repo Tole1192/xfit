@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Barcode, ChevronLeft, ChevronRight, MessageSquareText, Pencil, Plus, Trash2 } from "lucide-react";
+import { ApproxBadge } from "../components/Approximate";
 import BarcodeEntry from "../components/BarcodeEntry";
 import CalorieRing from "../components/CalorieRing";
 import FoodForm from "../components/FoodForm";
@@ -8,7 +9,7 @@ import StatCard from "../components/StatCard";
 import TextMealEntry from "../components/TextMealEntry";
 import { useCalorieGoal } from "../hooks/useCalorieGoal";
 import { useFoodLog } from "../hooks/useFoodLog";
-import { remainingCalories, round1, sumMacros } from "../nutrition/calculations";
+import { countApproximate, remainingCalories, round1, sumMacros } from "../nutrition/calculations";
 import type { FoodEntry, MealType } from "../types/nutrition";
 import { formatDateLabel, shiftDateKey, toDateKey } from "../utils/date";
 
@@ -75,6 +76,7 @@ export default function Nutrition() {
 
   const totals = sumMacros(entries);
   const consumed = Math.round(totals.calories);
+  const approxCount = countApproximate(entries);
 
   async function handleSave(entry: FoodEntry) {
     await save(entry);
@@ -157,6 +159,12 @@ export default function Nutrition() {
           <StatCard label="Carbohidratos" value={round1(totals.carbs)} unit="g" />
           <StatCard label="Grasas" value={round1(totals.fat)} unit="g" />
         </div>
+
+        {approxCount > 0 && (
+          <p className="inline-notice">
+            Los totales incluyen {approxCount} alimento(s) con valores aproximados, así que son una estimación.
+          </p>
+        )}
       </section>
 
       {editing === "text" ? (
@@ -204,7 +212,10 @@ export default function Nutrition() {
                 {items.map((item) => (
                   <div className="food-item" key={item.id}>
                     <div className="food-info">
-                      <strong>{item.name}</strong>
+                      <strong>
+                        {item.name}
+                        {item.approximate && <ApproxBadge />}
+                      </strong>
                       <span className="muted">
                         {item.quantity} {item.unit} · {round1(item.calories)} kcal · P {round1(item.protein)} g · C{" "}
                         {round1(item.carbs)} g · G {round1(item.fat)} g

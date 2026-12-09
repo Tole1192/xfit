@@ -7,6 +7,7 @@ import { bestSet, compareSets, findPreviousBest, formatSet, getProgress } from "
 import type { FoodEntry } from "../types/nutrition";
 import type { Workout } from "../types/training";
 import { formatDateLabel } from "../utils/date";
+import { ApproxBadge } from "../components/Approximate";
 
 function FoodHistory() {
   const [entries, setEntries] = useState<FoodEntry[]>([]);
@@ -62,7 +63,10 @@ function FoodHistory() {
               .map((item) => (
                 <div className="food-item" key={item.id}>
                   <div className="food-info">
-                    <strong>{item.name}</strong>
+                     <strong>
+                      {item.name}
+                      {item.approximate && <ApproxBadge />}
+                    </strong>
                     <span className="muted">
                       {item.quantity} {item.unit} · {round1(item.calories)} kcal
                     </span>

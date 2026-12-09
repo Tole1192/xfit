@@ -4,6 +4,7 @@ import { FOODS } from "../nutrition/foodDatabase";
 import { macrosForGrams } from "../nutrition/foodSearch";
 import { detectMeal, parseMealText, type ParsedItem } from "../nutrition/textParser";
 import type { FoodEntry, MealType } from "../types/nutrition";
+import { ApproxToggle } from "./Approximate";
 
 type Row = {
   key: string;
@@ -15,6 +16,7 @@ type Row = {
   carbs: string;
   fat: string;
   assumed: boolean;
+  approximate: boolean;
 };
 
 type Props = {
@@ -42,6 +44,7 @@ function toRow(item: ParsedItem): Row {
       carbs: "",
       fat: "",
       assumed: true,
+      approximate: false,
     };
   }
   const m = macrosForGrams(item.food, item.grams);
@@ -55,6 +58,7 @@ function toRow(item: ParsedItem): Row {
     carbs: String(m.carbs),
     fat: String(m.fat),
     assumed: item.assumed,
+    approximate: true,
   };
 }
 
@@ -148,6 +152,7 @@ export default function TextMealEntry({ date, onSave, onCancel }: Props) {
         protein: p,
         carbs: c,
         fat: f,
+        approximate: r.approximate,
       });
     }
 
@@ -258,6 +263,8 @@ export default function TextMealEntry({ date, onSave, onCancel }: Props) {
                   />
                 </label>
               </div>
+
+              <ApproxToggle checked={r.approximate} onChange={(value) => updateRow(r.key, { approximate: value })} />
             </div>
           ))}
 
